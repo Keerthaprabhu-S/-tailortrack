@@ -14,6 +14,8 @@ It helps shop owners manage customer information, track tailoring orders, assign
 
 * User login and authentication
 * Protected application access
+  
+![Login Page](screenshots/login.png)
 
 ### 👥 Customer Management
 
@@ -23,6 +25,8 @@ It helps shop owners manage customer information, track tailoring orders, assign
 * Delete customer records
 * Search and manage customer data
 
+![Customer Management](screenshots/customers.png)
+
 ### 📦 Order Management
 
 * Create and manage tailoring orders
@@ -30,6 +34,8 @@ It helps shop owners manage customer information, track tailoring orders, assign
 * Track order status
 * Track order and delivery dates
 * Monitor pending and completed orders
+
+![Order Management](screenshots/orders.png)
 
 ### 🧵 Tailor Management
 
@@ -39,6 +45,8 @@ It helps shop owners manage customer information, track tailoring orders, assign
 * Track tailor availability/status
 * Assign tailors to orders
 
+![Tailor Management](screenshots/tailors.png)
+
 ### 💰 Payment Management
 
 * Record customer payments
@@ -47,12 +55,16 @@ It helps shop owners manage customer information, track tailoring orders, assign
 * Calculate pending balance
 * Maintain payment records
 
+![Payment Management](screenshots/payments.png)
+
 ### 💸 Expense Management
 
 * Record shop expenses
 * Track expense categories
 * Store expense amounts and dates
 * Monitor business spending
+
+![Payment Management](screenshots/payments.png)
 
 ### 📊 Dashboard
 
@@ -62,6 +74,10 @@ It helps shop owners manage customer information, track tailoring orders, assign
 * Payment summary
 * Expense overview
 * Quick access to major modules
+
+![Dashboard Overview](screenshots/dashboard1.png)
+
+![Dashboard Statistics](screenshots/dashboard2.png)
 
 ## 🛠️ Tech Stack
 
