@@ -96,7 +96,7 @@ It helps shop owners manage customer information, track tailoring orders, assign
 
 ### Database
 
-* PostgreSQL
+* MySQL
 
 ### Tools
 
@@ -157,7 +157,7 @@ TailorTrack/
                │ Django ORM
                ▼
 ┌─────────────────────────────┐
-│         PostgreSQL          │
+│            MySQL            │
 └─────────────────────────────┘
 ```
 
@@ -175,28 +175,6 @@ The backend provides REST APIs for the major business modules.
 | Authentication | `/api/auth/`      |
 
 The APIs support CRUD operations where required and use JSON for communication between the frontend and backend.
-
-## 🗄️ Database
-
-TailorTrack uses **PostgreSQL** as its relational database.
-
-The main entities include:
-
-```text
-Customer
-   │
-   └── Order
-         │
-         ├── Tailor
-         │
-         └── Payment
-
-Shop
- │
- └── Expenses
-```
-
-Django ORM is used to interact with the PostgreSQL database.
 
 ## 🚀 Installation
 
@@ -289,7 +267,7 @@ This project demonstrates practical knowledge of:
 * Django REST Framework
 * REST API development
 * CRUD operations
-* PostgreSQL
+* MySQL
 * Relational database design
 * Database relationships
 * HTTP methods
@@ -309,9 +287,6 @@ This project demonstrates practical knowledge of:
 * Improved tailor workload management
 
 ## 🌐 Project Links
-
-**GitHub Repository:**
-https://github.com/Keerthaprabhu-S/-tailortrack
 
 **Live Demo:**
 https://tailortrack-dusky.vercel.app/
