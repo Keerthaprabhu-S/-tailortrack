@@ -1,0 +1,305 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Measurements | TailorTrack</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/measurements.css">
+</head>
+
+<body>
+
+<script>
+    if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "../login.html";
+    }
+</script>
+
+<div class="container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <h2>🧵 TailorTrack</h2>
+            <p>Smart Tailoring Shop</p>
+        </div>
+
+        <ul>
+            <li>
+                <a href="../index.html">Dashboard</a>
+            </li>
+
+            <li>
+                <a href="customers.html">Customers</a>
+            </li>
+
+            <li class="active">
+                <a href="measurements.html">Measurements</a>
+            </li>
+
+            <li>
+                <a href="orders.html">Orders</a>
+            </li>
+
+            <li>
+                <a href="tailors.html">Tailors</a>
+            </li>
+
+            <li>
+                <a href="payments.html">Payments</a>
+            </li>
+
+            <li>
+                <a href="expenses.html">Expenses</a>
+            </li>
+        </ul>
+
+    </aside>
+
+    <main class="main-content">
+
+        <div class="top-bar">
+            <h1>Measurements</h1>
+
+            <button class="add-btn"
+                    id="open-measurement-form">
+                + Add Measurement
+            </button>
+        </div>
+
+        <!-- Measurement form -->
+
+        <section class="box measurement-form-box"
+                 id="measurement-form-box"
+                 hidden>
+
+            <div class="measurement-heading">
+                <h2 id="form-title">Add Measurement</h2>
+
+                <button type="button"
+                        class="close-btn"
+                        id="close-measurement-form">
+                    &times;
+                </button>
+            </div>
+
+            <form id="measurement-form">
+
+                <div class="measurement-grid">
+
+                    <div class="measurement-field">
+                        <label for="customer-select">
+                            Customer *
+                        </label>
+
+                        <select id="customer-select" required>
+                            <option value="">
+                                Select customer
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="measurement-field">
+                        <label for="profile-name">
+                            Profile name
+                        </label>
+
+                        <input type="text"
+                               id="profile-name"
+                               value="Regular"
+                               maxlength="100"
+                               required>
+                    </div>
+
+                    <div class="measurement-field">
+                        <label for="dress-type-select">
+                            Dress type *
+                        </label>
+
+                        <select id="dress-type-select" required>
+                            <option value="">
+                                Select dress type
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="measurement-field">
+                        <label for="measurement-unit">
+                            Measurement unit
+                        </label>
+
+                        <select id="measurement-unit">
+                            <option value="in">Inches</option>
+                            <option value="cm">Centimetres</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Custom dress type -->
+
+                <div id="custom-dress-section" hidden>
+
+                    <div class="measurement-field">
+                        <label for="custom-dress-name">
+                            Custom dress type name
+                        </label>
+
+                        <input type="text"
+                               id="custom-dress-name"
+                               maxlength="100"
+                               placeholder="Enter dress type">
+                    </div>
+
+                </div>
+
+                <hr class="measurement-divider">
+
+                <h3 id="measurement-fields-title">
+                    Measurement Details
+                </h3>
+
+                <!-- Dynamic measurement inputs -->
+
+                <div id="measurement-fields"
+                     class="measurement-grid">
+                </div>
+
+                <!-- Custom measurement inputs -->
+
+                <div id="custom-measurement-fields">
+                </div>
+
+                <button type="button"
+                        class="custom-field-btn"
+                        id="add-custom-field">
+
+                    + Add Custom Measurement Field
+
+                </button>
+
+                <hr class="measurement-divider">
+
+                <div class="measurement-field">
+
+                    <label for="measurement-notes">
+                        Stitching Instructions / Notes
+                    </label>
+
+                    <textarea id="measurement-notes"
+                              rows="4"
+                              placeholder="Enter additional instructions..."></textarea>
+
+                </div>
+
+                <div class="measurement-form-actions">
+
+                    <button type="submit"
+                            class="add-btn"
+                            id="save-measurement-btn">
+                        Save Measurement
+                    </button>
+
+                    <button type="button"
+                            class="secondary-btn"
+                            id="clear-measurement-form">
+                        Clear
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <!-- Search and filter -->
+
+        <section class="box">
+
+            <div class="measurement-toolbar">
+
+                <input type="search"
+                       id="measurement-search"
+                       placeholder="Search customer name or phone">
+
+                <select id="dress-type-filter">
+                    <option value="">All Dress Types</option>
+                </select>
+
+            </div>
+
+            <p id="measurement-message"
+               role="status"
+               aria-live="polite">
+                Loading measurements...
+            </p>
+
+            <!-- Measurement records -->
+
+            <div class="measurement-table-wrapper">
+
+                <table id="measurements-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Dress Type</th>
+                            <th>Profile</th>
+                            <th>Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="measurements-table-body">
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- View measurement dialog -->
+
+        <dialog id="view-measurement-dialog">
+
+            <div class="measurement-heading">
+
+                <h2>Measurement Details</h2>
+
+                <button type="button"
+                        class="close-btn"
+                        id="close-view-dialog">
+                    &times;
+                </button>
+
+            </div>
+
+            <div id="view-measurement-content"></div>
+
+            <div class="measurement-form-actions">
+
+                <button class="edit-btn"
+                        id="edit-viewed-measurement">
+                    Edit Measurement
+                </button>
+
+            </div>
+
+        </dialog>
+
+    </main>
+
+</div>
+
+<script src="../js/measurements.js"></script>
+
+</body>
+
+</html>

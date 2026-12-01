@@ -1,382 +1,252 @@
 let customersData = [];
-
 let editingId = null;
 
 
-async function loadCustomers(){
-
-    customersData = await fetchData(
-
-        "customers"
-
-    );
-
-    renderCustomers(
-
-        customersData
-
-    );
-
+async function loadCustomers() {
+    customersData = await fetchData("customers");
+    renderCustomers(customersData);
 }
 
 
-function renderCustomers(data){
+function renderCustomers(data) {
 
     const tbody = document.querySelector(
-
         "#customers-table tbody"
-
     );
 
     tbody.innerHTML = "";
 
+    data.forEach(customer => {
 
-    data.forEach(customer=>{
+        const row = document.createElement("tr");
 
-        tbody.innerHTML += `
+        [customer.name, customer.phone, customer.address]
+            .forEach(value => {
+                const td = document.createElement("td");
+                td.textContent = value ?? "";
+                row.appendChild(td);
+            });
 
-        <tr>
+        const actions = document.createElement("td");
 
-            <td>${customer.name}</td>
+        actions.innerHTML = `
+            <div class="action-buttons">
 
-            <td>${customer.phone}</td>
-
-            <td>${customer.address}</td>
-
-            <td>
-
-                <button
-
-                class="edit-btn"
-
-                onclick="editCustomer(${customer.id})">
-
-                Edit
-
+                <button class="measurement-btn"
+                    onclick="openMeasurements(${customer.id})">
+                    Measurements
                 </button>
 
-
-                <button
-
-                class="delete-btn"
-
-                onclick="deleteCustomer(${customer.id})">
-
-                Delete
-
+                <button class="edit-btn"
+                    onclick="editCustomer(${customer.id})">
+                    Edit
                 </button>
 
-            </td>
+                <button class="delete-btn"
+                    onclick="deleteCustomer(${customer.id})">
+                    Delete
+                </button>
 
-        </tr>
-
+            </div>
         `;
 
+        row.appendChild(actions);
+        tbody.appendChild(row);
     });
+}
+
+
+/* OPEN CUSTOMER MEASUREMENTS */
+
+function openMeasurements(customerId) {
+
+    window.location.href =
+        `measurements.html?customer=${customerId}`;
 
 }
 
 
-async function addCustomer(){
+/* ADD OR UPDATE CUSTOMER */
 
-    const name =
+async function addCustomer() {
 
-        document.getElementById(
+    const name = document.getElementById(
+        "customer-name"
+    ).value.trim();
 
-            "customer-name"
+    const phone = document.getElementById(
+        "customer-phone"
+    ).value.trim();
 
-        ).value.trim();
+    const address = document.getElementById(
+        "customer-address"
+    ).value.trim();
 
+    if (!name || !phone || !address) {
 
-    const phone =
-
-        document.getElementById(
-
-            "customer-phone"
-
-        ).value.trim();
-
-
-    const address =
-
-        document.getElementById(
-
-            "customer-address"
-
-        ).value.trim();
-
-
-    if(
-
-        !name ||
-
-        !phone ||
-
-        !address
-
-    ){
-
-        alert(
-
-            "Fill all fields"
-
-        );
-
+        alert("Fill all fields");
         return;
 
     }
 
-
-    if(editingId){
+    if (editingId) {
 
         await updateData(
-
             "customers",
-
             editingId,
-
             {
-
                 name,
-
                 phone,
-
                 address
-
             }
-
         );
-
 
         editingId = null;
 
-
         document.getElementById(
-
             "add-customer-btn"
+        ).textContent = "+ Add Customer";
 
-        ).textContent =
-
-        "+ Add Customer";
-
-    }
-
-    else{
+    } else {
 
         await createData(
-
             "customers",
-
             {
-
                 name,
-
                 phone,
-
                 address
-
             }
-
         );
 
     }
 
-
     clearForm();
-
     loadCustomers();
 
 }
 
 
-function editCustomer(id){
+/* EDIT CUSTOMER */
 
-    const customer =
+function editCustomer(id) {
 
-        customersData.find(
+    const customer = customersData.find(
+        c => c.id === id
+    );
 
-            c=>c.id===id
-
-        );
-
-
-    if(!customer){
-
+    if (!customer) {
         return;
-
     }
-
 
     editingId = id;
 
-
     document.getElementById(
-
         "customer-name"
-
     ).value = customer.name;
 
-
     document.getElementById(
-
         "customer-phone"
-
     ).value = customer.phone;
 
-
     document.getElementById(
-
         "customer-address"
-
     ).value = customer.address;
 
-
     document.getElementById(
-
         "add-customer-btn"
-
-    ).textContent =
-
-    "Update Customer";
+    ).textContent = "Update Customer";
 
 }
 
 
-async function deleteCustomer(id){
+/* DELETE CUSTOMER */
+
+async function deleteCustomer(id) {
 
     const confirmDelete = confirm(
-
         "Delete this customer?"
-
     );
 
-
-    if(
-
-        !confirmDelete
-
-    ){
-
+    if (!confirmDelete) {
         return;
-
     }
 
-
     await deleteData(
-
         "customers",
-
         id
-
     );
-
 
     editingId = null;
 
     clearForm();
 
+    document.getElementById(
+        "add-customer-btn"
+    ).textContent = "+ Add Customer";
+
     loadCustomers();
 
 }
 
 
-function clearForm(){
+/* CLEAR FORM */
+
+function clearForm() {
 
     document.getElementById(
-
         "customer-name"
-
     ).value = "";
 
-
     document.getElementById(
-
         "customer-phone"
-
     ).value = "";
 
-
     document.getElementById(
-
         "customer-address"
-
     ).value = "";
 
 }
 
 
+/* INITIALIZE PAGE */
+
 document.addEventListener(
-
     "DOMContentLoaded",
+    () => {
 
-    ()=>{
-
-        document
-
-        .getElementById(
-
+        document.getElementById(
             "add-customer-btn"
-
-        )
-
-        .addEventListener(
-
+        ).addEventListener(
             "click",
-
             addCustomer
-
         );
 
-
-        document
-
-        .getElementById(
-
+        document.getElementById(
             "customer-search"
-
-        )
-
-        .addEventListener(
-
+        ).addEventListener(
             "input",
+            function () {
 
-            function(){
-
-                const keyword =
-
-                    this.value
-
+                const keyword = this.value
+                    .trim()
                     .toLowerCase();
 
-
-                const filtered =
-
-                    customersData.filter(
-
-                        customer=>
-
+                const filtered = customersData.filter(
+                    customer =>
                         customer.name
+                            .toLowerCase()
+                            .includes(keyword) ||
 
-                        .toLowerCase()
-
-                        .includes(keyword)
-
-                    );
-
-
-                renderCustomers(
-
-                    filtered
-
+                        String(customer.phone ?? "")
+                            .includes(keyword)
                 );
 
+                renderCustomers(filtered);
+
             }
-
         );
-
 
         loadCustomers();
 
     }
-
 );
