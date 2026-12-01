@@ -200,3 +200,13 @@ CORS_ALLOW_ALL_ORIGINS = True
 # DRF
 
 REST_FRAMEWORK = {}
+# Local frontend development
+
+CORS_ALLOW_ALL_ORIGINS = False
+
+CORS_ALLOWED_ORIGINS = [
+    "https://YOUR-VERCEL-DOMAIN.vercel.app",
+    "http://127.0.0.1:5500",
+]
+
+CORS_ALLOW_CREDENTIALS = True
