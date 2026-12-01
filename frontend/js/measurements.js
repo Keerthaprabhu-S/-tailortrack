@@ -1,5 +1,5 @@
 
-const API_BASE = "http://127.0.0.1:8000/api";
+const API_BASE = "https://tailortrack-backend.onrender.com/api";
 
 let dressTypes = [];
 let customers = [];
